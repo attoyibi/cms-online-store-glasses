@@ -5,13 +5,32 @@ Dijalankan dengan copy-paste di **Supabase Dashboard → SQL Editor → New quer
 
 ```
 supabase/
-├─ setup.sql       SATU file untuk semua: pasang baru dan pembaruan
+├─ pasang-lengkap.sql  Toko baru, sekali tempel (dibuat otomatis)
+├─ setup.sql       Struktur database: pasang baru dan pembaruan
 ├─ seed-demo.sql   Data contoh (opsional)
 ├─ reset.sql       Hapus semuanya — hanya untuk uji coba (dikomentari)
 └─ README.md       File ini
 ```
 
-## Memasang toko baru
+## Cara cepat: toko baru dengan data contoh
+
+1. Buat proyek di [supabase.com](https://supabase.com/dashboard).
+2. **Authentication → Users → Add user**, isi email dan password, centang
+   **Auto Confirm User**. Cukup satu user.
+3. **SQL Editor** → tempel seluruh isi
+   [`pasang-lengkap.sql`](pasang-lengkap.sql) → **Run**. Database, produk contoh
+   beserta harga, dan akun admin langsung jadi. Foto contoh sudah ikut di
+   aplikasi (`public/products`), tidak perlu diunggah ke Supabase.
+4. Matikan **Allow new users to sign up** dan isi URL serta publishable key
+   (langkah 5 dan 6 di bawah).
+5. Masuk `/admin/login`, lalu **ganti nomor WhatsApp contoh** di Admin →
+   Pengaturan. Selama belum diganti, pesanan terkirim ke nomor contoh.
+
+`pasang-lengkap.sql` menolak dijalankan di toko yang sudah punya admin dan
+produk. Jangan diedit langsung: ubah `setup.sql` / `seed-demo.sql`, lalu
+`npm run gen:sql`.
+
+## Memasang toko baru tanpa data contoh
 
 1. Buat proyek di [supabase.com](https://supabase.com/dashboard).
 2. **SQL Editor** → tempel seluruh isi [`setup.sql`](setup.sql) → **Run**.

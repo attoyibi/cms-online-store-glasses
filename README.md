@@ -56,6 +56,11 @@ Tanpa kredensial Supabase, situs tetap jalan memakai data contoh di
 
 ## Menghubungkan Supabase
 
+Cara tercepat untuk toko baru: buat satu user di Authentication, lalu jalankan
+[`supabase/pasang-lengkap.sql`](supabase/pasang-lengkap.sql) sekali — struktur,
+data contoh, dan admin langsung jadi (lihat
+[`supabase/README.md`](supabase/README.md)). Langkah manual tanpa data contoh:
+
 1. Buat proyek di [supabase.com](https://supabase.com/dashboard).
 2. SQL Editor → tempel isi **`supabase/setup.sql`** lalu Run. Cukup satu file,
    dan **aman dijalankan berulang** (toko baru maupun pembaruan toko lama; data

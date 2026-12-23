@@ -12,7 +12,8 @@
     "preview": "npm run build && opennextjs-cloudflare preview",
     "deploy": "npm run build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "gen:images": "node scripts/generate-placeholder-images.mjs"
+    "gen:images": "node scripts/generate-placeholder-images.mjs",
+    "gen:sql": "node scripts/generate-install-sql.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",
